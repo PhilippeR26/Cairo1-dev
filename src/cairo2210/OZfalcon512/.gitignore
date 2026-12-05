@@ -13,3 +13,7 @@ snfoundry_trace/
 accounts.json
 coverage/
 profile/
+# Self-contained sources sent to StarkWare for review (not versioned).
+/Falcon512ShakeAccountUpgradeable/
+/Falcon512ShakeDirectAccountUpgradeable/
+/Falcon512Shake*.zip

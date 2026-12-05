@@ -1,0 +1,39 @@
+[package]
+name = "oz_falcon512_poseidon"
+version = "0.1.0"
+edition = "2024_07"
+
+# OZ's Falcon-512 account component (v4.1.0-rc.0, not published on scarbs.xyz) with the
+# Falcon-512 library of S2morrow (commit 4eff9ab). Build with `scarb --release build`:
+# OZ states that dev-profile Falcon Sierra cannot be lowered to CASM.
+[dependencies]
+starknet = "2.22.0"
+openzeppelin_account = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_interfaces = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_introspection = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_upgrades = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+falcon = { git = "https://github.com/feltroidprime/s2morrow.git", rev = "4eff9ab9f5a4eb3d65ea0570dc53813bf9acb12b" }
+corelib_imports = "0.1.2"
+# OZ's presets serve the upgrade and migration tests only. As a dev-dependency, Scarb 2.22.0
+# does not find them for build-external-contracts ("external contracts not found").
+openzeppelin_presets = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+
+[dev-dependencies]
+assert_macros = "2.22.0"
+snforge_std = "0.65.0"
+
+# No allowed-libfuncs-list key: Scarb's default list.
+# OZ's hint preset and Stark preset are built for the upgrade and migration tests only.
+[[target.starknet-contract]]
+sierra = true
+casm = true
+build-external-contracts = [
+    "openzeppelin_presets::falcon_512_shake_account::Falcon512ShakeAccountUpgradeable",
+    "openzeppelin_presets::account::AccountUpgradeable",
+]
+
+[scripts]
+test = "snforge test --release --max-n-steps 5000000"
+
+[tool.scarb]
+allow-prebuilt-plugins = ["snforge_std"]

@@ -1,0 +1,8 @@
+{
+  "name": "oz-falcon512-poseidon-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "starknet": "11.10.8"
+  }
+}

@@ -1,0 +1,19 @@
+target/CACHEDIR.TAG
+target/dev/.fingerprint/
+target/dev/incremental/
+target/dev/*test*
+target/dev/*artifacts*
+target/release/.fingerprint/
+target/release/incremental/
+target/release/*test*
+target/release/*artifacts*
+target/cairo-language-server
+.snfoundry_cache/
+snfoundry_trace/
+accounts.json
+coverage/
+profile/
+scripts/node_modules/
+# OZ presets built for the tests only (not this package's class).
+target/release/oz_falcon512_poseidon_Falcon512ShakeAccountUpgradeable.*
+target/release/oz_falcon512_poseidon_AccountUpgradeable.*
