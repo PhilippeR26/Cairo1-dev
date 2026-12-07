@@ -1,0 +1,38 @@
+[package]
+name = "oz_slh_dsa_blake2s"
+version = "0.1.0"
+edition = "2024_07"
+
+# OZ's account component (v4.1.0-rc.0, not published on scarbs.xyz), copied and renamed, around a
+# gas-optimized verifier of Bramble's SLH-DSA-BLAKE2s-128s signatures. Build and test with the
+# release profile: `scarb --release build` and `scarb run test`.
+[dependencies]
+starknet = "2.22.0"
+openzeppelin_account = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_interfaces = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_introspection = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_upgrades = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_utils = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+# OZ's Stark preset serves the migration test only. As a dev-dependency, Scarb 2.22.0 does not
+# find it for build-external-contracts ("external contracts not found").
+openzeppelin_presets = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+# Bounded integers: the verifier splits a u128 into four u32 without range checks on the words.
+corelib_imports = "0.1.2"
+
+[dev-dependencies]
+assert_macros = "2.22.0"
+snforge_std = "0.65.0"
+
+# No allowed-libfuncs-list key: Scarb's default list.
+# OZ's Stark preset is built for the migration test only.
+[[target.starknet-contract]]
+sierra = true
+casm = true
+build-external-contracts = ["openzeppelin_presets::account::AccountUpgradeable"]
+
+[scripts]
+# 50 M steps: each on-demand test of tests/test_exhaustive.cairo runs about 200 verifications.
+test = "snforge test --release --max-n-steps 50000000"
+
+[tool.scarb]
+allow-prebuilt-plugins = ["snforge_std"]

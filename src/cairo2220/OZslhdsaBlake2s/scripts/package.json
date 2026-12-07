@@ -1,0 +1,8 @@
+{
+  "name": "oz-slh-dsa-blake2s-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "starknet": "11.10.8"
+  }
+}

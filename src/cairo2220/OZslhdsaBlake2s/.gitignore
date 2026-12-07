@@ -1,0 +1,19 @@
+target/CACHEDIR.TAG
+target/dev/.fingerprint/
+target/dev/incremental/
+target/dev/*test*
+target/dev/*artifacts*
+target/release/.fingerprint/
+target/release/incremental/
+target/release/*test*
+target/release/*artifacts*
+target/cairo-language-server
+.snfoundry_cache/
+snfoundry_trace/
+accounts.json
+coverage/
+profile/
+scripts/node_modules/
+# Classes built for the tests only (not the deliverable).
+target/release/oz_slh_dsa_blake2s_SlhDsaBlake2sReferenceAccountUpgradeable.*
+target/release/oz_slh_dsa_blake2s_AccountUpgradeable.*
