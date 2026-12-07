@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024_07"
 
 # OZ's account component (v4.1.0-rc.0, not published on scarbs.xyz), copied and renamed, around a
-# gas-optimized verifier of Bramble's SLH-DSA-BLAKE2s-128s signatures. Build and test with the
+# gas-optimized verifier SLH-DSA-BLAKE2s-128s signatures. Build and test with the
 # release profile: `scarb --release build` and `scarb run test`.
 [dependencies]
 starknet = "2.22.0"

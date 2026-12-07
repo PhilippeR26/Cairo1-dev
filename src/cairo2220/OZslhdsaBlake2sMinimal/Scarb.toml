@@ -1,0 +1,17 @@
+[package]
+name = "oz_slh_dsa_blake2s"
+version = "0.1.0"
+edition = "2024_07"
+
+[dependencies]
+starknet = "2.22.0"
+openzeppelin_account = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_interfaces = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_introspection = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_upgrades = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+openzeppelin_utils = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v4.1.0-rc.0" }
+corelib_imports = "0.1.2"
+
+[[target.starknet-contract]]
+sierra = true
+casm = true

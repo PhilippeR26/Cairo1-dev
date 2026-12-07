@@ -8,14 +8,13 @@
 // See THIRD_PARTY_NOTICES.md.
 // NOT AUDITED.
 // Changes: the module name; the component (`SlhDsaAccountComponent`) and its impl names; the
-// verifier (`SlhDsaBlake2sVerifier`, the optimized copy of Bramble's verifier); the doc comments.
+// verifier (`SlhDsaBlake2sVerifier`, the optimized verifier).
 
 /// # SlhDsaBlake2sAccount Preset
 ///
-/// OpenZeppelin's upgradeable account, with an SLH-DSA-BLAKE2s-128s signature in Bramble's format:
+/// OpenZeppelin's upgradeable account, with an SLH-DSA-BLAKE2s-128s signature :
 /// a 2-felt public key and 491-felt signatures. SLH-DSA-BLAKE2s-128s is not standard: it is FIPS
-/// 205's SLH-DSA-128s with every hash made from BLAKE2s-256. The verifier is a gas-optimized copy
-/// of Bramble's. Supports outside execution by implementing SRC9.
+/// 205's SLH-DSA-128s with every hash made from BLAKE2s-256. Supports outside execution by implementing SRC9.
 ///
 /// WARNING: Upgrades must preserve the SLH-DSA key layout: 2 felts in `SlhDsaAccount_public_key`.
 /// The reference class of this package shares this layout; Stark and Eth account presets require

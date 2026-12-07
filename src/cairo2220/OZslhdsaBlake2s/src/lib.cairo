@@ -1,7 +1,6 @@
 //! NOT AUDITED. Experimental code, for test keys only.
 //!
-//! An OpenZeppelin-style account that checks SLH-DSA-BLAKE2s-128s signatures (Bramble's
-//! non-standard scheme) with a gas-optimized verifier.
+//! An OpenZeppelin-style account that checks SLH-DSA-BLAKE2s-128s signatures) with a gas-optimized verifier.
 
 pub mod account;
 pub mod account_component;
