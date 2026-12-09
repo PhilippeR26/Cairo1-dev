@@ -1,0 +1,17 @@
+[package]
+name = "reference-signer"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Test tool: signs and verifies SLH-BLAKE2s-128s with the scheme's unmodified Rust code."
+
+# A workspace of its own.
+[workspace]
+
+[dependencies]
+# The scheme's source, pinned by its full commit hash.
+ledger_core = { git = "https://github.com/starkware-libs/starknet-l1", rev = "3de81e730c7a78e5ec18a605cc8b45ff1ed952b2" }
+
+# Signing hashes millions of times: optimize the dependencies, even in test builds.
+[profile.dev.package."*"]
+opt-level = 3

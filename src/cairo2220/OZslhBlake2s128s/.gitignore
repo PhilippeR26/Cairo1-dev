@@ -1,0 +1,19 @@
+target/CACHEDIR.TAG
+target/dev/.fingerprint/
+target/dev/incremental/
+target/dev/*test*
+target/dev/*artifacts*
+target/release/.fingerprint/
+target/release/incremental/
+target/release/*test*
+target/release/*artifacts*
+target/cairo-language-server
+.snfoundry_cache/
+snfoundry_trace/
+accounts.json
+coverage/
+profile/
+scripts/node_modules/
+scripts/reference_signer/target/
+# OZ's Stark preset, built for the tests only (not the deliverable).
+target/release/oz_slh_blake2s_128s_AccountUpgradeable.*
